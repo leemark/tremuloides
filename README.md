@@ -18,11 +18,13 @@ Built for field use. Once installed, it works with no connection at all. When yo
 | Papercut | Layered paper cut-outs with soft shadows, like a shadow box |
 | Ridgeline Score | Traces the skyline and plays it as a melody (Play, WAV, MIDI on saved photos) |
 | Flow Painter | Brush strokes that follow the shapes in the scene, painted coarse to fine |
+| Impasto | Flow Painter in thick oil paint, with ridges that catch the light |
+| Pointillism | Dots of pure color that blend in your eye, after Seurat |
 | Topo | Light as elevation: contour map with index lines, hillshade and plotter-ready SVG export |
 | Risograph | Two or three spot inks, halftone or grain, slightly off-register |
 | Posterize | Flat bands of lightness, colors kept |
 
-More are planned in [PRD.md](PRD.md) §14: Flow Painter and Topo.
+Every milestone in [PRD.md](PRD.md) §14 is built; §15 lists what came after and the ideas left. Each lens has its own README in `src/lenses/<id>/`.
 
 ## Using it
 - **Shutter** takes a full-resolution photo through the current lens.

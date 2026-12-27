@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.28.1 (2026-12-27)
+- Nothing new in the app: only its documentation was updated
+
 ## v0.28.0 (2026-10-22)
 - New lens: **Pointillism**. Your photo rebuilt from thousands of dots of pure color that blend in your eye, as Seurat painted. Faces get finer dots
 - Choose the dot size, pure pigments or the photo's own colors, and how far the colors separate. Timelapse shows every dot going down

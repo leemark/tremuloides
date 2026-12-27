@@ -488,6 +488,7 @@ Turns the skyline of the photo into music.
 - **B4. Done in v0.17.0:** pinch zoom, tap to focus/meter and exposure compensation via track constraints (`src/camera/controls.ts`).
 - **B5. Done in v0.15.0:** lens presets (built-ins + user, `src/storage/presets.ts`). Shareable preset links not done.
 - **B6. Done in v0.14.0:** batch re-render of a selection with a lens (`src/app/batch.ts`).
+- **Done since the milestones, as new lenses:** Long Exposure (v0.18.0), Aerochrome (v0.19.0), Papercut (v0.20.0), Risograph (v0.21.0), Impasto (v0.27.0) and Pointillism (v0.28.0). Each is described in its own README in `src/lenses/`.
 - **B7.** WebGPU code path.
 - **Done in v0.10.0: lens video clips.** 5/10/15 s MediaRecorder clips of the live viewfinder for realtime lenses (`src/app/video.ts`), stored as captures with `outputType` video/*.
 - **B8. Done in v0.16.0 (as overlays):** ink-line or contour overlay over any lens (`src/gl/overlay`).

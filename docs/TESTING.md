@@ -2,6 +2,9 @@
 
 Run these on the phone in Chrome (Android) after each deploy. Each section is listed with the version that added it.
 
+## v0.28.1: Documentation only
+1. After the update, Settings shows v0.28.1 and your photos are still in the Gallery. Nothing else changed.
+
 ## v0.28.0: Pointillism
 1. Render a landscape in **Pointillism**. Zoom in: separate round dots in pure colors (oranges, yellows, reds, blues) over a cream canvas. At full view the colors match the photo.
 2. Colors → **Photo colors**: dots in the photo's own colors, less vivid. Color separation 0: dots nearly the photo's color; 1: strong, pure pigments.
