@@ -1,7 +1,7 @@
 {
   "name": "tremuloides",
   "private": true,
-  "version": "0.28.0",
+  "version": "0.28.1",
   "description": "Offline-first camera PWA with algorithmic photo lenses.",
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:offline": "node scripts/check-offline.mjs",
-    "check": "npm run typecheck && npm test && npm run build && npm run check:offline"
+    "check": "npm run typecheck && npm test && npm run build && npm run check:offline",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "idb": "^8.0.3"

@@ -1,8 +1,8 @@
 # Tremuloides — Product Requirements Document
 
 **Owner:** Mark
-**Version:** 1.0 (October 1, 2026)
-**Status:** Ready to build. M1 starts now; later milestones ship during a 3-day photography trip in the San Juan Mountains, Colorado.
+**Version:** 1.1 (December 26, 2026; 1.0 was October 1, 2026)
+**Status:** All milestones (M1–M8) shipped in October 2026, plus six more lenses and many features. This document is still the spec and the source of the rules; sections changed by shipped work are marked *(updated)*. For the current state, see `docs/STATUS.md`; for how the code is built, `docs/ARCHITECTURE.md`.
 **Builder:** a coding agent (Claude Code), directed from a phone. Read `AGENTS.md` for working rules.
 
 ---
@@ -29,7 +29,7 @@ Development happens in short increments. Each agent task delivers one milestone 
 - No backend, accounts, cloud sync, analytics, or telemetry.
 - No generative AI, ML models, or remote APIs of any kind.
 - No native app in this phase. A Capacitor wrapper for an APK is in the backlog.
-- iOS/Safari doesn't need special optimization. It should degrade gracefully, but Android Chrome is the target.
+- iOS/Safari doesn't need special optimization. It should degrade gracefully, but Android Chrome is the target. *(updated: v0.24.0 added Safari fallbacks from a code audit; untested on a real iPhone. See `docs/STATUS.md`.)*
 
 ## 3. Target platform and constraints
 
@@ -206,11 +206,11 @@ Store blobs and metadata in IndexedDB. Keeping originals is **on by default**. T
 
 ### 8.1 Viewfinder (home)
 - Full-bleed live preview with the current lens applied.
-- **Top bar:** lens name and tagline (tap opens the parameter sheet), and a Settings gear.
+- **Top bar:** lens name and tagline. *(updated v0.23.0: tapping it opens the **lens picker**, which marks each lens Live, Camera only or Renders after capture. Mark kept reaching for it to change lenses.)*
 - **Bottom bar:**
   - last-capture thumbnail (opens the Gallery),
-  - shutter,
-  - lens picker button, plus an Import button (photo from the phone's gallery).
+  - shutter (with Photo / Video mode for live lenses, v0.10.0),
+  - *(updated v0.23.0)* a **⚙** button that opens the current lens's parameter sheet (presets, params, overlay), with **App settings** in the sheet's header, plus an Import button (photos from the phone's gallery).
 - **Gestures:**
   - Swipe horizontally on the preview to change lens.
   - Press and hold the preview to see the unprocessed original.
@@ -222,6 +222,7 @@ Store blobs and metadata in IndexedDB. Keeping originals is **on by default**. T
 ### 8.2 Editor (imports and re-edits)
 - Same lens and parameter UI, applied to a still image, with a live preview at screen resolution.
 - "Render" produces the full-resolution output and saves it as a new capture (`source: 'import'` or `'derived'` with `parentId`).
+- *(updated v0.25.0)* **Crop** (aspect presets, 90° rotate) applies before the lens; the kept original is saved cropped so comparisons line up.
 
 ### 8.3 Gallery
 - Grid of thumbnails, newest first, grouped by day.
@@ -256,7 +257,7 @@ Store blobs and metadata in IndexedDB. Keeping originals is **on by default**. T
 5. **Render size.** Long edge = min(source long edge, Max render size setting, `MAX_TEXTURE_SIZE`). Full-resolution tiled rendering is in the backlog.
 6. **Encode** with `canvas.toBlob` or `OffscreenCanvas.convertToBlob`. Generate a thumbnail and store everything.
 7. **Location.** `navigator.geolocation.getCurrentPosition({ enableHighAccuracy: true, maximumAge: 30000, timeout: 15000 })`. GPS works without cell service. **Never block capture on location:** attach it to the record when it resolves.
-8. **Import.** Use `<input type="file" accept="image/*">`. It goes through the same decode → render → store path, which also handles photos copied over from a dedicated camera.
+8. **Import.** Use `<input type="file" accept="image/*">`. It goes through the same decode → render → store path, which also handles photos copied over from a dedicated camera. *(updated v0.22.0: multi-select; one photo opens the editor, many are saved as Original captures pre-selected for Apply lens; EXIF date and GPS are kept; Android "Share → Tremuloides" via a manifest share target.)*
 9. **Test-pattern source.** When no camera is available (desktop, headless, permission denied) or the URL has `?demo=1`, use a procedural animated scene as the input stream: gradient sky, a jagged mountain silhouette, dark conifers, and vertical aspen trunks with gold leaves that flicker. This is used for development and as a fallback.
 
 **Memory hygiene:** `close()` ImageBitmaps, revoke object URLs, delete GL resources, and avoid holding more than one full-resolution bitmap at a time.
@@ -281,7 +282,7 @@ Store blobs and metadata in IndexedDB. Keeping originals is **on by default**. T
 
 - **Share** uses the Web Share API with files (`navigator.canShare({ files })`), so images can go straight to Photos, Lightroom, or messages. If that's unavailable, fall back to a download link.
 - **Filename:** `tremuloides_YYYYMMDD_HHMMSS_<lensId>.jpg`.
-- **Embedded metadata** (date, GPS, lens and parameters) is in the backlog (B1). Canvas export strips EXIF.
+- **Embedded metadata** (date, GPS, lens and parameters): canvas export strips EXIF, so it's written back on export. *(updated: done in v0.6.1, backlog B1.)*
 
 ## 12. Quality bar and checks
 
@@ -479,6 +480,9 @@ Turns the skyline of the photo into music.
 - **Exports:** PNG, and a **plotter-ready SVG** (one path per level, grouped and labeled by level).
 - **Realtime preview:** a GPU iso-line approximation (fract-based lines with screen-space derivatives). *(v0.8.0: the final raster render uses the same GPU path at full resolution so it matches the preview exactly; the worker-built vector contours drive the SVG export.)*
 
+### Beyond the milestones *(updated)*
+Six more lenses shipped after M8, each following the same lens contract: Long Exposure (`long-exposure`, temporal, v0.18.0), Aerochrome (`aerochrome`, v0.19.0), Papercut (`papercut`, v0.20.0), Risograph (`risograph`, v0.21.0), Impasto (`impasto`, still, v0.27.0) and Pointillism (`pointillism`, still, v0.28.0). Flow Painter, Impasto and Pointillism paint faces with care when the browser's own `FaceDetector` is available (v0.26.0+); no model is shipped. The full feature list is in `docs/STATUS.md`.
+
 ## 15. Backlog (not scheduled)
 
 - **Done in v0.6.0: phone album.** Captures (and originals) are auto-written to a user-chosen folder via the File System Access API, with the in-app IndexedDB copy kept as the source of truth (`src/storage/album.ts`).
@@ -491,6 +495,9 @@ Turns the skyline of the photo into music.
 - **B7.** WebGPU code path.
 - **Done in v0.10.0: lens video clips.** 5/10/15 s MediaRecorder clips of the live viewfinder for realtime lenses (`src/app/video.ts`), stored as captures with `outputType` video/*.
 - **B8. Done in v0.16.0 (as overlays):** ink-line or contour overlay over any lens (`src/gl/overlay`).
+- **Done in v0.22.0: import and share target.** Multi-photo import with EXIF date/GPS, and Android "Share → Tremuloides" (`src/app/import.ts`, `public/share-target.js`).
+- **Done in v0.25.0: crop and rotate** in the editor (`src/app/crop-ui.ts`, `src/util/crop.ts`).
+- **Ideas (not scheduled):** straighten tool, router-aware overlays (Back closes sheets first), shareable preset links, a real-iPhone test pass. See `docs/STATUS.md`.
 
 ## 16. Assumptions and open questions
 
