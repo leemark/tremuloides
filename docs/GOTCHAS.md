@@ -8,6 +8,7 @@ Traps already hit in this codebase, what they looked like, and where the fix liv
 - **Phone GPUs lose precision that desktop/SwiftShader keeps.** Flow Painter's structure tensor (products of small gradients) underflowed to half-float denormals on Mark's phone, so every stroke went flat and horizontal (v0.9.1). The fix is in `lenses/flow-painter/shaders/tensor.frag.glsl`: normalize gradients (divide by ε) before squaring and store a doubled-angle vector encoded `v · 0.5 + 0.5`. Rule: never store tiny values in rgba16f/rgba8; scale them into a sane range first, and don't trust a SwiftShader result to prove phone precision.
 - **`rgba16f` targets aren't guaranteed.** Use `kit.ensureTarget(…, 'rgba16f')`, which falls back to rgba8. Check `kit.halfFloatTargets` if you really need the range.
 - **Spatial params scale with resolution.** Multiply ref-px params by `refScale(w, h)`, or the 2048 px save looks different from the 800 px preview.
+- **Four lenses have a downstream copy.** Ink & Wash, Flow Painter, Impasto and Pointillism are ported to `leemark/painterly` (Kotlin + the same shaders). A silent change to their output here leaves Painterly behind; flag it in the PR.
 - **Lens ids are permanent; versions are not.** Captures store `lensId` and `lensVersion`. Rename the display name freely, never the id. Bump `version` when output changes materially.
 
 ## Browsers and devices

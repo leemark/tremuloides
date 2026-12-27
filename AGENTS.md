@@ -16,6 +16,7 @@ Instructions for any coding agent working on this repo (Claude Code reads them v
 - Tremuloides is an **offline-first camera PWA** with algorithmic photo "lenses": shaders, simulations, and classic image processing.
 - **No generative AI, no ML models, no backend, no network calls at runtime.**
 - **Target:** Chrome on Android, installed from GitHub Pages under a sub-path (`/<repo>/`).
+- **Painterly depends on this repo.** `leemark/painterly`, a native Android app, ports Ink & Wash, Flow Painter, Impasto and Pointillism from here: shaders nearly word for word, `plan.ts` and `src/color/` as Kotlin. If you change what one of those draws, say in the PR that Painterly needs the same change, and have this PR merged first.
 - **Owner:** Mark. He directs work and merges PRs **from his phone** during a photography trip, often with poor connectivity. He can't run code locally during the trip.
 
 ## Working style

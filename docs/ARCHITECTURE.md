@@ -145,5 +145,5 @@ Module workers (`new Worker(new URL('./x.worker.ts', import.meta.url), { type: '
 - **On the phone:** `docs/TESTING.md` has numbered steps per version; Mark follows them after merging.
 
 ## Related, outside this repo
-- Lens READMEs sometimes mention **Painterly**: a separate app of Mark's that reuses these lens algorithms. It isn't in this repo; keep the READMEs' algorithm descriptions accurate because they're shared reference.
+- **Painterly** (`leemark/painterly`) is a native Android app that ports Ink & Wash, Flow Painter, Impasto and Pointillism from this repo: the shaders nearly word for word, and `plan.ts` and `src/color/` as Kotlin. Lens READMEs that mention Painterly mean this app. If you change what one of those lenses draws, say in the PR that Painterly needs the same change, and have the Tremuloides PR merged first.
 - A rotoscope-video app idea started here and moved to its own project; nothing of it is in this codebase.

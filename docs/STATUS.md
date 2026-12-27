@@ -66,5 +66,8 @@ Each lens folder has a README with the algorithm, params and references.
 - A real-iPhone test pass.
 - Lens ideas discussed but not built: a rotoscope/video-cartoon look was explored and spun off as a separate app; it's out of scope here, since segmentation would need an ML model.
 
+## Downstream
+`leemark/painterly` (native Android) ports Ink & Wash, Flow Painter, Impasto and Pointillism from this repo. Changes to what those lenses draw should be flagged in the PR so Painterly can follow.
+
 ## Rules that still bind
 `AGENTS.md` (hard rules, PR format) and `PRD.md` (spec) govern. In short: offline only, no ML, permanent lens ids, additive migrations, ref-px params, nothing hard-coded to `/`, every PR passes `npm run check` with a version bump, a user-facing CHANGELOG entry and phone test steps.
