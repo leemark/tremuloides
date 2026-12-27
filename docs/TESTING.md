@@ -1,6 +1,29 @@
-# Phone test checklist
+# Testing
 
-Run these on the phone in Chrome (Android) after each deploy. Each section is listed with the version that added it.
+Two kinds of testing, because the people who build this usually can't hold the phone:
+
+- **Headless smoke test** (for agents, before opening a PR). See below.
+- **Phone checklist** (for Mark, after merging). Run these on the phone in Chrome (Android) after each deploy. Each section is listed with the version that added it, newest first.
+
+## Headless smoke test (agents)
+Runs the built app in Chromium with software WebGL and checks every lens. It needs `playwright-core` (deliberately not a dependency) and a Chromium binary.
+
+```
+npm run build                                     # default base (no BASE_PATH)
+npm i --no-save playwright-core                   # once per checkout, or set PLAYWRIGHT_CORE=/path/to/playwright-core
+npm run smoke                                     # every lens on the ?demo=1 test scene
+npm run smoke -- --photo path/to/photo.jpg        # plus a full Render & save per still-capable lens
+npm run smoke -- --lens flow-painter,topo --photo path/to/photo.jpg --timeout 600
+```
+
+- Chromium defaults to the newest `/opt/pw-browsers/chromium-*/chrome-linux*/chrome`; set `CHROMIUM=/path/to/chrome` otherwise.
+- Screenshots go to `smoke-out/` (git-ignored): `<lens>-live.png`, `<lens>-editor.png`, `<lens>-render.png`, `<lens>-error.png`. The run fails on page errors, console errors, timeouts, or if the viewfinder isn't on the lens being tested.
+- **Open the screenshots.** A clean exit means nothing threw, not that the lens looks right. Use a real landscape photo when tuning; the synthetic scene can't show palette or precision problems.
+- Software WebGL proves code paths and layout. It doesn't prove phone GPU precision (see `docs/GOTCHAS.md`) or speed.
+- For one-off checks (a specific screen, button or flow), copy the pattern in `scripts/smoke.mjs`: same Chromium flags, `deviceScaleFactor: 1`, and set the `trem:` storage keys it sets.
+
+## v0.28.1: Developer docs
+No change in the app. Settings → About shows **v0.28.1**; everything works as in v0.28.0.
 
 ## v0.28.0: Pointillism
 1. Render a landscape in **Pointillism**. Zoom in: separate round dots in pure colors (oranges, yellows, reds, blues) over a cream canvas. At full view the colors match the photo.
